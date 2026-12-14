@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">JSK Traders</string>
+    <string name="brand_tagline">Wholesale Trade &amp; Industrial Supply</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_catalog">Catalog</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_admin">Admin</string>
+    <string name="search_products_hint">Search products, SKUs, or categories...</string>
+    <string name="all_categories">All</string>
+    <string name="in_stock">In Stock</string>
+    <string name="low_stock">Low Stock</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="place_order">Place Order</string>
+    <string name="review_order">Review &amp; Order</string>
+    <string name="order_history_title">Order History</string>
+    <string name="admin_desk_title">Admin Operations</string>
+    <string name="account_profile">Business Profile</string>
+</resources>

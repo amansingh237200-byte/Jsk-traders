@@ -1,0 +1,6 @@
+{
+  "name": "JSK Traders",
+  "description": "Business operations app for JSK Traders featuring inventory tracking, sales billing, and customer/supplier khata ledgers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

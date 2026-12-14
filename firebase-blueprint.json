@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated JSK Traders customer or admin profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Customer or business contact name" },
+        "email": { "type": "string", "description": "Verified Google account email" },
+        "phone": { "type": "string", "description": "Optional contact phone number" },
+        "businessName": { "type": "string", "description": "Optional shop or company name" },
+        "deliveryAddress": { "type": "string", "description": "Optional default delivery address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Wholesale trade catalog item offered by JSK Traders.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "description": "Unique stock keeping unit code" },
+        "name": { "type": "string", "description": "Product display name" },
+        "description": { "type": "string", "description": "Wholesale product specification" },
+        "category": { "type": "string", "enum": ["Hardware", "Electrical", "Packaging", "Supplies"] },
+        "unitLabel": { "type": "string", "description": "Selling unit e.g. Box of 20" },
+        "price": { "type": "number", "description": "Unit price in INR" },
+        "stockQty": { "type": "integer", "description": "Available units in warehouse" },
+        "lowStockThreshold": { "type": "integer", "description": "Threshold for low-stock warning badge" },
+        "imageKey": { "type": "string", "description": "Bundled visual asset key" },
+        "imageUrl": { "type": "string", "description": "Optional remote image URL" },
+        "active": { "type": "boolean", "description": "Whether product is active in catalog" },
+        "createdBy": { "type": "string", "description": "Creator admin UID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["sku", "name", "description", "category", "unitLabel", "price", "stockQty", "lowStockThreshold", "imageKey", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order placed with JSK Traders.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "description": "Human-readable order code e.g. JSK-1042" },
+        "userId": { "type": "string", "description": "Owner customer UID" },
+        "customerName": { "type": "string", "description": "Recipient name" },
+        "customerEmail": { "type": "string", "description": "Customer email" },
+        "customerPhone": { "type": "string", "description": "Delivery contact phone" },
+        "deliveryAddress": { "type": "string", "description": "Shipping address" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI", "CREDIT_KHATA"] },
+        "notes": { "type": "string", "description": "Optional customer delivery notes" },
+        "adminNote": { "type": "string", "description": "Optional admin dispatch or status note" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "items": { "type": "array", "description": "Bounded list of up to 25 ordered line items" },
+        "itemCount": { "type": "integer", "description": "Total unit quantity across line items" },
+        "totalAmount": { "type": "number", "description": "Total order value in INR" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on order placement" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on status update" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "deliveryAddress", "paymentMethod", "status", "items", "itemCount", "totalAmount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private per-user customer profile and delivery details."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "JSK Traders wholesale product catalog with stock levels."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and admin order status workflow."
+    }
+  }
+}
